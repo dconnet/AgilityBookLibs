@@ -3,10 +3,12 @@ Note: When bumping 'gsl', 'tidy', 'stduuid', update AgilityBookLibs\Include\LibA
 Those libs don't have a version number in their headers.
 
 
-Catch: v3.16.0
+Catch: v3.16.1
 .../catch/catch3/
 - https://github.com/philsquared/Catch/releases
 - Only copied 'src' from github, plus LICENSE.txt, README.md
+- Created src/catch2/catch_user_config.hpp from src/catch2/catch_user_config.hpp.in
+  - comment out all 'cmakedefine' lines and the "Variable" defines at bottom of file
 -- #include "catch2/catch_all.hpp"
 
 

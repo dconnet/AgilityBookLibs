@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Agility Record Book\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2024-12-29 17:46-0800\n"
-"PO-Revision-Date: 2024-12-29 17:46-0800\n"
+"POT-Creation-Date: 2026-12-29 10:57-0800\n"
+"PO-Revision-Date: 2026-12-29 10:57-0800\n"
 "Last-Translator: David Connet <help@agilityrecordbook.com>\n"
 "Language-Team: Language <help@agilityrecordbook.com>\n"
 "Language: en_US\n"
@@ -17,13 +17,13 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: _;arbT\n"
 "X-Poedit-Basepath: ../..\n"
-"X-Generator: Poedit 3.5\n"
+"X-Generator: Poedit 3.10\n"
 "X-Poedit-SearchPath-0: Include\n"
 "X-Poedit-SearchPath-1: ARBCommon\n"
 "X-Poedit-SearchPath-2: LibARBWin\n"
 "X-Poedit-SearchPath-3: TestARBLib\n"
 
-#: ARBCommon/VersionNum.cpp:89
+#: ARBCommon/VersionNum.cpp:88
 #, c-format
 msgid ""
 "%s version %s\n"
@@ -32,12 +32,12 @@ msgstr ""
 "%s version %s\n"
 "%s"
 
-#: ARBCommon/VersionNum.cpp:99
+#: ARBCommon/VersionNum.cpp:98
 #, c-format
 msgid "Compiled on %s at %s"
 msgstr "Compiled on %s at %s"
 
-#: ARBCommon/VersionNum.cpp:101
+#: ARBCommon/VersionNum.cpp:100
 #, c-format
 msgid "%s at %s"
 msgstr "%s at %s"
@@ -46,51 +46,51 @@ msgstr "%s at %s"
 msgid "Unable to determine version information"
 msgstr "Unable to determine version information"
 
-#: LibARBWin/About.cpp:319
+#: LibARBWin/About.cpp:328
 msgid "About..."
 msgstr "About..."
 
-#: LibARBWin/About.cpp:331
+#: LibARBWin/About.cpp:340
 msgid "Debug"
 msgstr "Debug"
 
-#: LibARBWin/About.cpp:338
+#: LibARBWin/About.cpp:347
 msgid "About"
 msgstr "About"
 
-#: LibARBWin/About.cpp:342
+#: LibARBWin/About.cpp:351
 msgid "Information"
 msgstr "Information"
 
-#: LibARBWin/About.cpp:347
+#: LibARBWin/About.cpp:356
 msgid "Copy"
 msgstr "Copy"
 
-#: LibARBWin/About.cpp:361
+#: LibARBWin/About.cpp:370
 msgid "Close"
 msgstr "Close"
 
-#: LibARBWin/About.cpp:436
+#: LibARBWin/About.cpp:445
 msgid "Version"
 msgstr "Version"
 
-#: LibARBWin/About.cpp:444
+#: LibARBWin/About.cpp:453
 msgid "Build date"
 msgstr "Build date"
 
-#: LibARBWin/About.cpp:449
+#: LibARBWin/About.cpp:458
 msgid "Appplication directory"
 msgstr "Appplication directory"
 
-#: LibARBWin/About.cpp:458
+#: LibARBWin/About.cpp:467
 msgid "User data directory"
 msgstr "User data directory"
 
-#: LibARBWin/About.cpp:466
+#: LibARBWin/About.cpp:475
 msgid "DPI scaling"
 msgstr "DPI scaling"
 
-#: LibARBWin/About.cpp:470
+#: LibARBWin/About.cpp:479
 msgid "OS"
 msgstr "OS"
 
@@ -284,7 +284,7 @@ msgstr "Please enter credentials for accessing:"
 msgid "Credentials"
 msgstr "Credentials"
 
-#: LibARBWin/ReportListHeader.cpp:520
+#: LibARBWin/ReportListHeader.cpp:519
 msgid "Restore"
 msgstr "Restore"
 
@@ -298,24 +298,24 @@ msgstr "Report generated in \"%s\"."
 msgid "Reading %1$d rows and %2$d columns"
 msgstr "Reading %1$d rows and %2$d columns"
 
-#: LibARBWin/SpreadSheet.cpp:1360
+#: LibARBWin/SpreadSheet.cpp:1359
 #, c-format
 msgid "Reading %d rows"
 msgstr "Reading %d rows"
 
-#: LibARBWin/Validators.cpp:427 LibARBWin/Validators.cpp:446
-#: LibARBWin/Validators.cpp:460
+#: LibARBWin/Validators.cpp:483 LibARBWin/Validators.cpp:502
+#: LibARBWin/Validators.cpp:516
 msgid "Please enter a valid number"
 msgstr "Please enter a valid number"
 
-#: LibARBWin/Validators.cpp:474
+#: LibARBWin/Validators.cpp:530
 msgid "Please enter a valid time"
 msgstr "Please enter a valid time"
 
-#: LibARBWin/Validators.cpp:484 LibARBWin/Validators.cpp:580
+#: LibARBWin/Validators.cpp:540 LibARBWin/Validators.cpp:636
 msgid "Please enter a value"
 msgstr "Please enter a value"
 
-#: LibARBWin/Validators.cpp:488 LibARBWin/Validators.cpp:585
+#: LibARBWin/Validators.cpp:544 LibARBWin/Validators.cpp:641
 msgid "Validation conflict"
 msgstr "Validation conflict"

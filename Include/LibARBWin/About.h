@@ -8,6 +8,7 @@
  * @file
  *
  * Revision History
+ * 2026-12-28 Add support for jsoncpp, add macros defining which json we're using.
  * 2021-12-10 Change About API: Move CompiledOn to header.
  * 2018-12-23 Added headers
  */
@@ -61,6 +62,7 @@ struct ARBWIN_API AboutInfo
 
 // The following macros need the specified header included where used.
 // Usage "ADD_THING(aboutinfo.frameworks);" - yes, use a trailing ';' so it "looks" right.
+
 // #include "wx/wxsqlite3_version.h"
 #define ADD_ABOUT_WXSQLITE3(frameworks) \
 	frameworks.push_back( \
@@ -72,9 +74,10 @@ struct ARBWIN_API AboutInfo
 				WXSQLITE3_MINOR_VERSION, \
 				WXSQLITE3_RELEASE_NUMBER, \
 				WXSQLITE3_SUBRELEASE_NUMBER)))
+#ifdef USING_JSONMODERN
 // #include "nlohmann/json_fwd.hpp"
-#define ADD_ABOUT_JSON(info) \
-	info.frameworks.push_back( \
+#define ADD_ABOUT_JSON(frameworks) \
+	frameworks.push_back( \
 		std::make_pair( \
 			L"nlohmann/json", \
 			wxString::Format( \
@@ -82,6 +85,19 @@ struct ARBWIN_API AboutInfo
 				NLOHMANN_JSON_VERSION_MAJOR, \
 				NLOHMANN_JSON_VERSION_MINOR, \
 				NLOHMANN_JSON_VERSION_PATCH)))
+#elif defined(USING_JSONCPP)
+// #include "json/version.h"
+#define ADD_ABOUT_JSON(frameworks) \
+	frameworks.push_back( \
+		std::make_pair( \
+			L"jsoncpp", \
+			wxString::Format( \
+				"%d.%d.%d", \
+				JSONCPP_VERSION_MAJOR, \
+				JSONCPP_VERSION_MINOR , \
+				JSONCPP_VERSION_PATCH)))
+#endif
+
 // I also use 'gsl', 'tidy', 'stduuid' - but they don't have versions in their headers.
 #define ADD_ABOUT_GSL(frameworks)     frameworks.push_back(std::make_pair(L"gsl", L"4.2.2"))
 #define ADD_ABOUT_TIDY(frameworks)    frameworks.push_back(std::make_pair(L"tidy", L"5.8.0"))

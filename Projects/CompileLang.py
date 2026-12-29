@@ -4,6 +4,7 @@
 # Requires msgcat/msgfmt (gettext) in PATH
 #
 # Revision History
+# 2026-12-29 Enable '--use-fuzzy' option only with -f option.
 # 2026-07-09 Change to get wx po file directly from wx.
 # 2022-05-05 Don't create lang dir until we know skip status.
 # 2022-05-04 Change msgcat '-u' to '--use-first'
@@ -23,7 +24,8 @@
 # 2009-03-05 Fixed some parameter passing issues (spaces/hyphens in names)
 # 2009-03-01 Support multiple po files (by using msgcat)
 # 2009-01-02 Updated to support creation of data files
-"""CompileDatafile.py -w WXWIN [-t] [-d] -s sourceDir firstFile outputDir targetname
+"""CompileDatafile.py -w WXWIN [-f] [-t] [-d] -s sourceDir firstFile outputDir targetname
+-f: Enable '--use-fuzzy'
 -t: Test only
 -w: WXWIN directory
 -d: Debugging mode (does not delete generated autogen.po file)
@@ -46,6 +48,7 @@ import zipfile
 # This file is generated with msgcat of all po files ('firstFile' is first)
 autogenFile = 'autogen.po'
 testOnly = False
+useFuzzy = False
 
 
 class LockFile:
@@ -215,7 +218,10 @@ def CompilePoFiles(wxwin, sourceDirs, firstFile, outputDir, targetname, bDebug):
 			cmd += [po]
 		RunCommand(cmd, 0)
 
-		cmd = ['msgfmt', '--verbose', '--check-domain', '--use-fuzzy', '--strict', '-o', os.path.join(installPath, targetname + r'.mo'), autogen]
+		if useFuzzy:
+			cmd = ['msgfmt', '--verbose', '--check-domain', '--use-fuzzy', '--strict', '-o', os.path.join(installPath, targetname + r'.mo'), autogen]
+		else:
+			cmd = ['msgfmt', '--verbose', '--check-domain', '--strict', '-o', os.path.join(installPath, targetname + r'.mo'), autogen]
 		# msgfmt generates interesting messages to stderr, don't toast them.
 		RunCommand(cmd, 0)
 
@@ -233,13 +239,13 @@ def CompilePoFiles(wxwin, sourceDirs, firstFile, outputDir, targetname, bDebug):
 
 
 def main():
-	global testOnly
+	global testOnly, useFuzzy
 
 	bDebug = False
 	sourceDirs = set()
 	wxwin = ''
 	try:
-		opts, args = getopt.getopt(sys.argv[1:], 'ds:w:t')
+		opts, args = getopt.getopt(sys.argv[1:], 'dfs:w:t')
 	except getopt.error as msg:
 		print(msg)
 		print('Usage:', __doc__)
@@ -247,6 +253,8 @@ def main():
 	for o, a in opts:
 		if '-d' == o:
 			bDebug = True
+		elif '-f' == o:
+			useFuzzy = True
 		elif '-t' == o:
 			testOnly = True
 		elif '-s' == o:

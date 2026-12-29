@@ -65,7 +65,7 @@ INSTALL_BIN = @PACKAGE_TESTLIB_SHORTNAME@
 
 @PACKAGE_TESTLIB_SHORTNAME@.dat: res/CompileDatList.txt
 	echo "LANGDIR $(CURDIR)"
-	$(PYTHON3) $(SRCDIR)/../Projects/CompileLang.py -w $(WXWIN) -s $(SRCDIR)/../lang arb.po $(CURDIR) @PACKAGE_TESTLIB_SHORTNAME@
+	$(PYTHON3) $(SRCDIR)/../Projects/CompileLang.py -h -w $(WXWIN) -s $(SRCDIR)/../lang arb.po $(CURDIR) @PACKAGE_TESTLIB_SHORTNAME@
 	$(PYTHON3) $(SRCDIR)/../Projects/CompileDatafile.py -x -l $(CURDIR)/lang "$(SRCDIR)/res/CompileDatList.txt" $(CURDIR) @PACKAGE_TESTLIB_SHORTNAME@
 
 all: @PACKAGE_TESTLIB_SHORTNAME@.dat @PACKAGE_TESTLIB_SHORTNAME@
